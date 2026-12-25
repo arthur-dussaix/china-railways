@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>China's High-Speed Rail, 2008–2025</title>
-<meta name="claude:search" content="A data story on China's railway network from 2008 to 2025: an animated map shows high-speed lines opening year by year, with charts of network length, a guide to train classes (G, D, C, Z, T, K and the new X) and a timeline of train models from CRH1 to CR450. Clean editorial layout with a red signal accent, like a newspaper data feature.">
+<meta name="description" content="Interactive data story: China's railway network 2008-2025, animated map with filters by line type, charts and train classes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -376,11 +376,9 @@ function drawTable(){
   const rows=LINES.map(l=>({y:l[0],n:l[1],r:l[2].join(' – ').replace(/'/g,'’'),v:l[3]})).filter(r=>!q||(r.n+' '+r.r).toLowerCase().includes(q));
   rows.sort((a,b)=>(a[sortK]>b[sortK]?1:a[sortK]<b[sortK]?-1:0)*sortDir||a.y-b.y);
   $('tbody').innerHTML=rows.map(r=>`<tr><td class="n">${r.y}</td><td>${r.n}</td><td>${r.r}</td><td><span class="sp" style="background:${SPC[r.v]}">${r.v===160?'conv.':r.v}</span></td></tr>`).join('')||'<tr><td colspan="4">No line matches.</td></tr>';
-  window.__rows=rows;
 }
 document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sortDir=sortK===k?-sortDir:1;sortK=k;document.querySelectorAll('th').forEach(t=>t.removeAttribute('aria-sort'));th.setAttribute('aria-sort',sortDir>0?'ascending':'descending');drawTable()}));
 $('find').addEventListener('input',drawTable);
-addEventListener('claude:export',e=>e.detail.setRows('#tbody',(window.__rows||[]).map(r=>({Opened:r.y,Line:r.n,Route:r.r,'Speed (km/h)':r.v}))));
 drawTable();setYear(2025);
 }
 </script>
