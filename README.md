@@ -17,7 +17,7 @@ An interactive data story about the growth of China's railway network.
 - Network length by year: year-end figures from China State Railway Group, the National Railway Administration and the National Bureau of Statistics, rounded.
 - Line opening years: compiled by hand from public sources. High-speed lines are drawn as straight links between major stations, so the map is schematic.
 - Conventional network: Natural Earth 1:10m railroads (public domain). It covers about 70,000 km of main lines with no opening dates, so it is shown as a fixed, approximate baseline.
-- Borders: Natural Earth via [world-atlas](https://github.com/topojson/world-atlas).
+- Borders: Natural Earth 1:10m, China worldview, with an inset of the South China Sea Islands as on Chinese standard maps (dashed line approximate).
 
 Corrections are welcome: open an issue.
 
